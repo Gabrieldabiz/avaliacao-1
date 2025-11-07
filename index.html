@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CETI Prime – Filmes</title>
+    <style>
+      :root {
+        --bg: #0a0f1c;
+        --card: #101826;
+        --accent: #e50914;
+        --muted: #9aa6b2;
+        --radius: 10px;
+        --maxw: 1200px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background-color: var(--bg);
+        color: #fff;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(8px);
+      }
+
+      .logo {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--accent);
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        margin: 0 14px;
+        font-weight: 500;
+      }
+
+      nav a:hover {
+        color: var(--accent);
+      }
+
+      /* ===== BANNER ===== */
+      .banner {
+        position: relative;
+        height: 75vh;
+        background: url("https://image.tmdb.org/t/p/original/8riWcADI1ekEiBguVB9vkilhiQm.jpg")
+          no-repeat center/cover;
+        display: flex;
+        align-items: flex-end;
+        padding: 60px;
+      }
+
+      .banner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 40%, #0a0f1c 100%);
+      }
+
+      .banner-content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+      }
+
+      .banner h1 {
+        font-size: 42px;
+        margin: 0 0 10px;
+      }
+
+      .banner p {
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+
+      .banner button {
+        background: var(--accent);
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      main {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 20px;
+      }
+
+      h2 {
+        margin: 30px 0 20px;
+        font-size: 24px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 20px;
+      }
+
+      .movie {
+        background: var(--card);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: transform 0.3s;
+        cursor: pointer;
+      }
+
+      .movie:hover {
+        transform: scale(1.07);
+      }
+
+      .movie img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+      }
+
+      .movie-title {
+        padding: 10px;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 40px;
+      }
+
+      @media (max-width: 600px) {
+        .banner {
+          height: 55vh;
+          padding: 30px;
+        }
+
+        .banner h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">CETI Prime</div>
+      <nav>
+        <a href="#">Início</a>
+        <a href="#">Filmes</a>
+        <a href="#">Séries</a>
+        <a href="#">Minha Lista</a>
+      </nav>
+    </header>
+
+    <!-- BANNER principal -->
+    <section class="banner">
+      <div class="banner-content">
+        <h1>Elementos</h1>
+        <p>
+          Em uma cidade onde fogo, água, terra e ar vivem juntos, uma jovem
+          flamejante e um cara tranquilo descobrem o quanto têm em comum.
+        </p>
+        <button>Assistir Agora</button>
+      </div>
+    </section>
+
+    <main>
+      <h2>Filmes em Alta</h2>
+
+      <div class="grid">
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/4m1Au3YkjqsxF8iwQy0fPYSxE0h.jpg"
+            alt="Elementos"
+          />
+          <div class="movie-title">Elementos</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/fkEoYtD4R9gk4Jdy3mZ8F5o6YtM.jpg"
+            alt="Duna: Parte Dois"
+          />
+          <div class="movie-title">Duna: Parte Dois</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/oKovzRJWz4brwxogYH92mF4l6nC.jpg"
+            alt="Oppenheimer"
+          />
+          <div class="movie-title">Oppenheimer</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcMgh_yvY5zdiNk-Ochu7RyzEVE-jJ40Q77Q&s"
+            alt="Venom 3: A Última Dança"
+          />
+          <div class="movie-title">Venom 3: A Última Dança</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/7TdZVj3zlmSJQe1Tz4nZxPqYFbS.jpg"
+            alt="Divertida Mente 2"
+          />
+          <div class="movie-title">Divertida Mente 2</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/ehFjdHnHSUufM5YvJScfWpkdW3Y.jpg"
+            alt="Deadpool & Wolverine"
+          />
+          <div class="movie-title">Deadpool & Wolverine</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://i.pinimg.com/1200x/ff/71/22/ff712221876fc5367914d15626f6cd36.jpg"
+            alt="Homem-Aranha: Através do Aranhaverso"
+          />
+          <div class="movie-title">Homem-Aranha: Através do Aranhaverso</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DX17ljH.jpg"
+            alt="Top Gun: Maverick"
+          />
+          <div class="movie-title">Top Gun: Maverick</div>
+        </div>
+      </div>
+    </main>
+
+    <footer>© 2025 CETI Prime – Inspirado em Netflix 🎬</footer>
+  </body>
+</html>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CETI Prime – Filmes</title>
+    <style>
+      :root {
+        --bg: #0a0f1c;
+        --card: #101826;
+        --accent: #e50914;
+        --muted: #9aa6b2;
+        --radius: 10px;
+        --maxw: 1200px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background-color: var(--bg);
+        color: #fff;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(8px);
+      }
+
+      .logo {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--accent);
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        margin: 0 14px;
+        font-weight: 500;
+      }
+
+      nav a:hover {
+        color: var(--accent);
+      }
+
+      /* ===== BANNER ===== */
+      .banner {
+        position: relative;
+        height: 75vh;
+        background: url("https://image.tmdb.org/t/p/original/8riWcADI1ekEiBguVB9vkilhiQm.jpg")
+          no-repeat center/cover;
+        display: flex;
+        align-items: flex-end;
+        padding: 60px;
+      }
+
+      .banner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 40%, #0a0f1c 100%);
+      }
+
+      .banner-content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+      }
+
+      .banner h1 {
+        font-size: 42px;
+        margin: 0 0 10px;
+      }
+
+      .banner p {
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+
+      .banner button {
+        background: var(--accent);
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      main {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 20px;
+      }
+
+      h2 {
+        margin: 30px 0 20px;
+        font-size: 24px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 20px;
+      }
+
+      .movie {
+        background: var(--card);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: transform 0.3s;
+        cursor: pointer;
+      }
+
+      .movie:hover {
+        transform: scale(1.07);
+      }
+
+      .movie img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+      }
+
+      .movie-title {
+        padding: 10px;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 40px;
+      }
+
+      @media (max-width: 600px) {
+        .banner {
+          height: 55vh;
+          padding: 30px;
+        }
+
+        .banner h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">CETI Prime</div>
+      <nav>
+        <a href="#">Início</a>
+        <a href="#">Filmes</a>
+        <a href="#">Séries</a>
+        <a href="#">Minha Lista</a>
+      </nav>
+    </header>
+
+    <!-- BANNER principal -->
+    <section class="banner">
+      <div class="banner-content">
+        <h1>Elementos</h1>
+        <p>
+          Em uma cidade onde fogo, água, terra e ar vivem juntos, uma jovem
+          flamejante e um cara tranquilo descobrem o quanto têm em comum.
+        </p>
+        <button>Assistir Agora</button>
+      </div>
+    </section>
+
+    <main>
+      <h2>Filmes em Alta</h2>
+
+      <div class="grid">
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/4m1Au3YkjqsxF8iwQy0fPYSxE0h.jpg"
+            alt="Elementos"
+          />
+          <div class="movie-title">Elementos</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/fkEoYtD4R9gk4Jdy3mZ8F5o6YtM.jpg"
+            alt="Duna: Parte Dois"
+          />
+          <div class="movie-title">Duna: Parte Dois</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/oKovzRJWz4brwxogYH92mF4l6nC.jpg"
+            alt="Oppenheimer"
+          />
+          <div class="movie-title">Oppenheimer</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcMgh_yvY5zdiNk-Ochu7RyzEVE-jJ40Q77Q&s"
+            alt="Venom 3: A Última Dança"
+          />
+          <div class="movie-title">Venom 3: A Última Dança</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/7TdZVj3zlmSJQe1Tz4nZxPqYFbS.jpg"
+            alt="Divertida Mente 2"
+          />
+          <div class="movie-title">Divertida Mente 2</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/ehFjdHnHSUufM5YvJScfWpkdW3Y.jpg"
+            alt="Deadpool & Wolverine"
+          />
+          <div class="movie-title">Deadpool & Wolverine</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="gKX4lJAAyv5SrKM4A7kGd81Zi8MwYDipSypaiAtIX3SQ6mwFz40CFRBmK9BTicFHx4b4+71b+P+D+bXw61gXgzKkrw5y63bhNwNtLwPUVvllfItw9HnQwrTbgCFoU6WzlJBUFkIY8VzliXCYOoIjSmmE4wGyS0ppLedCQG0syQ6tDSPEmxIcTiZjkBte44fA4dae8bS0sEWUkJIMHYi1j9KlRwxndpv+kc/Ln+NCU5PlmU4LwUpztK9CipRKkuQUISnOUhbQJCFDxCFHqSUxrRQ49iYIUuD4pWAnKlQWkJQUkTJQoKgmR6VdE4NsaNp/pFv1HyqReHSZOVPsDSphc4vwJ+BP4h1sKU6JmJyJvG+tOA2Rqsn0A/Cug2kCwA8gKjKr/L8aLdsg9jueZtzrQctXKTM1IGqANzrSa7qNxNjUpoDoiUOn6vWR0rlR/XvWSOtYAG/iHJISUQDF9bgH2kxQ331eZAlKgpQBgaTA1nWZpo40kySkE9QDUaGkg2SkegrUwto5xfEG2oC1BPKSB9T51A9xpgauJ/qT9Zox5lKrqSknmQDWjhkR8CP6R06UQHDGISpOcEZToefK9YMcnkr2/vUiECIgRyi3tWyyn+FPsKxjbbgUJB/MedSp2FRoQBoAPK30re4rGO1J3pQ/wAdZSvuypWcFQgJJ+DLm0G0ifOmZoV/ANEklpskmSSlJJIvJMVginjfFGHGVtFxSM6bKCFGNCPhgz0BBpK2rBIxKcScVmUFZoCFZVFLWQmSSScih4iT51aU8PZFwy2IuIQkRAEbVn3BrTuW4jTInmemlAJU2cFhlryfeVkl4kDIsDMnvCUKJVcQTKbJIFhe8uFw2HdS02MSowXG0nu1we9SBlOdRjKrIqBAmBAmrY3g25H7NFrjwJsQEgHTWLTUowDQIIabBmZyJmRJBmNQSb9aDNYowHaHDtoQ0p4qVCQJQ4CQqMvxlR0KdSddqnw3abCrKQlySqIGVX7xETIsJIHQ21pj/wAMY07luNYyJ2Ntqk/4azr3Lci48CdREHTWsbkx08qmFCka/reikaCiAw6VA4kzP6+dEKod23uPmaIJGNqHO9S94NJFBYdIMyBvsKx0QoWG+w5CsKnR1jn1pywJB16fKhmuIOEwUxcaAmmTN0Ca7yjkPagMAYp8pUhI/emSdo+pM1Pn86lf+EnpQ/eHnRAf/9k="
+            alt="Homem-Aranha: Através do Aranhaverso"
+          />
+          <div class="movie-title">Homem-Aranha: Através do Aranhaverso</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DX17ljH.jpg"
+            alt="Top Gun: Maverick"
+          />
+          <div class="movie-title">Top Gun: Maverick</div>
+        </div>
+      </div>
+    </main>
+
+    <footer>© 2025 CETI Prime – Inspirado em Netflix 🎬</footer>
+  </body>
+</html>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CETI Prime – Filmes</title>
+    <style>
+      :root {
+        --bg: #0a0f1c;
+        --card: #101826;
+        --accent: #e50914;
+        --muted: #9aa6b2;
+        --radius: 10px;
+        --maxw: 1200px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background-color: var(--bg);
+        color: #fff;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(8px);
+      }
+
+      .logo {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--accent);
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        margin: 0 14px;
+        font-weight: 500;
+      }
+
+      nav a:hover {
+        color: var(--accent);
+      }
+
+      /* ===== BANNER ===== */
+      .banner {
+        position: relative;
+        height: 75vh;
+        background: url("https://image.tmdb.org/t/p/original/8riWcADI1ekEiBguVB9vkilhiQm.jpg")
+          no-repeat center/cover;
+        display: flex;
+        align-items: flex-end;
+        padding: 60px;
+      }
+
+      .banner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 40%, #0a0f1c 100%);
+      }
+
+      .banner-content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+      }
+
+      .banner h1 {
+        font-size: 42px;
+        margin: 0 0 10px;
+      }
+
+      .banner p {
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+
+      .banner button {
+        background: var(--accent);
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      main {
+        max-width: var(--maxw);
+        margin: 40px auto;
+        padding: 20px;
+      }
+
+      h2 {
+        margin: 30px 0 20px;
+        font-size: 24px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 20px;
+      }
+
+      .movie {
+        background: var(--card);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: transform 0.3s;
+        cursor: pointer;
+      }
+
+      .movie:hover {
+        transform: scale(1.07);
+      }
+
+      .movie img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+      }
+
+      .movie-title {
+        padding: 10px;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 40px;
+      }
+
+      @media (max-width: 600px) {
+        .banner {
+          height: 55vh;
+          padding: 30px;
+        }
+
+        .banner h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">CETI Prime</div>
+      <nav>
+        <a href="#">Início</a>
+        <a href="#">Filmes</a>
+        <a href="#">Séries</a>
+        <a href="#">Minha Lista</a>
+      </nav>
+    </header>
+
+    <!-- BANNER principal -->
+    <section class="banner">
+      <div class="banner-content">
+        <h1>Elementos</h1>
+        <p>
+          Em uma cidade onde fogo, água, terra e ar vivem juntos, uma jovem
+          flamejante e um cara tranquilo descobrem o quanto têm em comum.
+        </p>
+        <button>Assistir Agora</button>
+      </div>
+    </section>
+
+    <main>
+      <h2>Filmes em Alta</h2>
+
+      <div class="grid">
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/4m1Au3YkjqsxF8iwQy0fPYSxE0h.jpg"
+            alt="Elementos"
+          />
+          <div class="movie-title">Elementos</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/fkEoYtD4R9gk4Jdy3mZ8F5o6YtM.jpg"
+            alt="Duna: Parte Dois"
+          />
+          <div class="movie-title">Duna: Parte Dois</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/oKovzRJWz4brwxogYH92mF4l6nC.jpg"
+            alt="Oppenheimer"
+          />
+          <div class="movie-title">Oppenheimer</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcMgh_yvY5zdiNk-Ochu7RyzEVE-jJ40Q77Q&s"
+            alt="Venom 3: A Última Dança"
+          />
+          <div class="movie-title">Venom 3: A Última Dança</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/7TdZVj3zlmSJQe1Tz4nZxPqYFbS.jpg"
+            alt="Divertida Mente 2"
+          />
+          <div class="movie-title">Divertida Mente 2</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/ehFjdHnHSUufM5YvJScfWpkdW3Y.jpg"
+            alt="Deadpool & Wolverine"
+          />
+          <div class="movie-title">Deadpool & Wolverine</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="gKX4lJAAyv5SrKM4A7kGd81Zi8MwYDipSypaiAtIX3SQ6mwFz40CFRBmK9BTicFHx4b4+71b+P+D+bXw61gXgzKkrw5y63bhNwNtLwPUVvllfItw9HnQwrTbgCFoU6WzlJBUFkIY8VzliXCYOoIjSmmE4wGyS0ppLedCQG0syQ6tDSPEmxIcTiZjkBte44fA4dae8bS0sEWUkJIMHYi1j9KlRwxndpv+kc/Ln+NCU5PlmU4LwUpztK9CipRKkuQUISnOUhbQJCFDxCFHqSUxrRQ49iYIUuD4pWAnKlQWkJQUkTJQoKgmR6VdE4NsaNp/pFv1HyqReHSZOVPsDSphc4vwJ+BP4h1sKU6JmJyJvG+tOA2Rqsn0A/Cug2kCwA8gKjKr/L8aLdsg9jueZtzrQctXKTM1IGqANzrSa7qNxNjUpoDoiUOn6vWR0rlR/XvWSOtYAG/iHJISUQDF9bgH2kxQ331eZAlKgpQBgaTA1nWZpo40kySkE9QDUaGkg2SkegrUwto5xfEG2oC1BPKSB9T51A9xpgauJ/qT9Zox5lKrqSknmQDWjhkR8CP6R06UQHDGISpOcEZToefK9YMcnkr2/vUiECIgRyi3tWyyn+FPsKxjbbgUJB/MedSp2FRoQBoAPK30re4rGO1J3pQ/wAdZSvuypWcFQgJJ+DLm0G0ifOmZoV/ANEklpskmSSlJJIvJMVginjfFGHGVtFxSM6bKCFGNCPhgz0BBpK2rBIxKcScVmUFZoCFZVFLWQmSSScih4iT51aU8PZFwy2IuIQkRAEbVn3BrTuW4jTInmemlAJU2cFhlryfeVkl4kDIsDMnvCUKJVcQTKbJIFhe8uFw2HdS02MSowXG0nu1we9SBlOdRjKrIqBAmBAmrY3g25H7NFrjwJsQEgHTWLTUowDQIIabBmZyJmRJBmNQSb9aDNYowHaHDtoQ0p4qVCQJQ4CQqMvxlR0KdSddqnw3abCrKQlySqIGVX7xETIsJIHQ21pj/wAMY07luNYyJ2Ntqk/4azr3Lci48CdREHTWsbkx08qmFCka/reikaCiAw6VA4kzP6+dEKod23uPmaIJGNqHO9S94NJFBYdIMyBvsKx0QoWG+w5CsKnR1jn1pywJB16fKhmuIOEwUxcaAmmTN0Ca7yjkPagMAYp8pUhI/emSdo+pM1Pn86lf+EnpQ/eHnRAf/9k="
+            alt="Homem-Aranha: Através do Aranhaverso"
+          />
+          <div class="movie-title">Homem-Aranha: Através do Aranhaverso</div>
+        </div>
+
+        <div class="movie">
+          <img
+            src="https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DX17ljH.jpg"
+            alt="Top Gun: Maverick"
+          />
+          <div class="movie-title">Top Gun: Maverick</div>
+        </div>
+      </div>
+    </main>
+
+    <footer>© 2025 CETI Prime – Inspirado em Netflix 🎬</footer>
+  </body>
+</html>
